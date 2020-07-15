@@ -9,6 +9,8 @@ If you do not already have Power BI Desktop installed, then [download](https://p
 3. Click security under the global section
 4. Click (Not Recommended) Allow any extension to load without validation or warning
 
+> This step is required because by default the connector that will be installed is not digitally signed. It is not signed because during the installation process an application identifier value will be injected that is unique for your environment. See [handling Power Query Connector signing](https://docs.microsoft.com/power-query/HandlingConnectorSigning) for details on the signing the connector if you are interested.
+
 ### Installation
 
 To simplify the process of creating and configuring the dependent resources for the connect, the [Install-SecMgmtInsightsConnector](https://github.com/microsoft/secmgmt-open-powershell/blob/master/docs/help/Install-SecMgmtInsightsConnector.md) cmdlet has been added to the [Security and Management Open PowerShell module](https://www.powershellgallery.com/packages/SecMgmt). You can leverage the following PowerShell to install the connector on the device invoking the command
@@ -26,14 +28,13 @@ Install-SecMgmtInsightsConnector -ApplicationDisplayName 'Security and Managemen
 Install-SecMgmtInsightsConnector -ApplicationDisplayName 'Security and Management Insights' -ConfigurePreconsent:$true
 ```
 
-> When you invoke the above a new Azure Active Directory application will be created, for use with the Security and Management Insights Power BI connector. Then the latest version of the connector is downloaded, configured, and installed on the local device.
+> When you invoke the above a new Azure Active Directory application will be created, for use with the connector. Then the latest version of the connector is downloaded, configured, and installed on the local device.
 
 ### Template
 
-#### Standard
+Once the prerequisites have been fulfilled and the connector has be installed, you can start building reports that incorporate functionality from the connector. You can start from scratch or leverage one of the following templates
 
-Download the template [here](https://github.com/microsoft/secmgmt-insights-connector/raw/master/templates/secmgmt-insights-partner-standard.pbit)
-
-#### Advanced
-
-Download the template [here](https://github.com/microsoft/secmgmt-insights-connector/blob/master/templates/secmgmt-insights-partner-advanced.pbit)
+| Name | Description |
+|------|-------------|
+| Customer template | *Coming soon* - Template that is intended to be used if you are looking to get insights for your own tenant  |
+| [Partner template](https://github.com/microsoft/secmgmt-insights-connector/raw/master/templates/secmgmt-insights-partner-standard.pbit) | Standard template that is intended to be used by partners to gain insights for their customers |
