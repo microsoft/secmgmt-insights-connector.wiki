@@ -1,7 +1,7 @@
 Most of the information required to understand what is configured and the current settings is obtained using Microsoft Graph. However, there is some data that is currently only available through Exchange Online PowerShell. Considering this two Power BI connectors were built for this solution. The `SecMgmtInsights` connector communicates directly with Microsoft Graph and can gather configuration and usage information. Through the `SecMgmtInsights.PowerShell` connector Office 365 ATP information from Exchange Online PowerShell is exposed through an Azure Functions app.
 
 <p align="center">
-    <img alt="solution architecture" src="docs/media/architecture.png" />
+    <img alt="solution architecture" src="https://github.com/microsoft/secmgmt-insights-connector/blob/master/docs/media/architecture.png?raw=true" />
 </p>
 
 ## Azure AD App Permissions
